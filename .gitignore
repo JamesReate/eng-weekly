@@ -1,0 +1,10 @@
+# Your local, private configuration and data — a public fork must not leak
+# your team roster, org details, meeting notes, or generated reports.
+.env
+settings.yaml
+inputs/*
+!inputs/README.md
+reports/*
+!reports/.gitkeep
+collector/collector
+.DS_Store

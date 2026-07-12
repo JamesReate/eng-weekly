@@ -1,0 +1,32 @@
+# Manual facts for the week — the only file you must edit by hand.
+# Copy to inputs/<week>/week-config.yaml (or copy last week's and update).
+week: 2026-W28
+range: "Jul 6 – Jul 12, 2026"
+overall_status: on-track        # on-track | mixed | at-risk
+
+# Curated workstreams — carry over week to week, update status + focus.
+# Themes are curated, not derived: PR data supports them, it doesn't define them.
+themes:
+  - name: "Legacy → v2 platform migration"
+    status: on-track            # on-track | at-risk | blocked | done
+    owners: [Priya, Alex]
+    note: ""                    # optional context the PRs can't show
+  - name: "Mobile app v2 rollout"
+    status: on-track
+    owners: [Sofia]
+    note: ""
+  - name: "Admin dashboard & reporting"
+    status: on-track
+    owners: [Marcus]
+    note: ""
+
+mobile:
+  build: ""                     # e.g. "2.4.1 (312)"
+  rollout: ""                   # e.g. "TestFlight / 20% staged rollout Play Store"
+
+next_week:
+  - ""
+  - ""
+
+# Anything else the generator should know (free text).
+notes: |

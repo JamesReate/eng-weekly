@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme · Engineering Weekly · 2026-W28</title>
+<style>
+  :root{
+    --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+    --surface:#ffffff; --plane:#f9f9f7;
+    --hairline:rgba(11,11,11,0.10); --grid:#e1e0d9;
+    --good:#0ca30c; --good-ink:#006300;
+    --warn:#fab219; --serious:#ec835a; --critical:#d03b3b;
+    --accent:#2a78d6;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink); background:var(--plane);
+    font-size:12.5px; line-height:1.45;
+  }
+  .page{
+    max-width:960px; margin:0 auto; background:var(--surface);
+    padding:22px 34px 16px;
+  }
+  @media screen{ .page{margin:24px auto; border:1px solid var(--hairline); border-radius:8px} }
+
+  /* ---------- header ---------- */
+  header{display:flex; align-items:baseline; justify-content:space-between;
+    border-bottom:2px solid var(--ink); padding-bottom:8px; margin-bottom:11px}
+  .brand{font-size:18px; font-weight:700; letter-spacing:-.01em}
+  .brand span{color:var(--ink-2); font-weight:500}
+  .meta{text-align:right; color:var(--ink-2); font-size:12px}
+  .meta b{color:var(--ink); font-weight:600; font-size:13px}
+
+  /* ---------- pills ---------- */
+  .pill{display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:600;
+    padding:2px 9px; border-radius:999px; white-space:nowrap}
+  .pill::before{content:""; width:7px; height:7px; border-radius:50%; background:currentColor}
+  .pill.good{color:var(--good-ink); background:#e8f5e8}
+  .pill.warn{color:#6b4a00; background:#fdf1d7}
+  .pill.warn::before{background:var(--warn)}
+  .pill.serious{color:#7c2d12; background:#fceae2}
+  .pill.serious::before{background:var(--serious)}
+  .pill.critical{color:#7f1d1d; background:#fbe5e5}
+  .pill.critical::before{background:var(--critical)}
+  .pill.neutral{color:var(--ink-2); background:#f0efec}
+
+  /* ---------- sections ---------- */
+  h2{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--muted); margin-bottom:6px}
+  section{margin-bottom:12px}
+
+  .summary ul{list-style:none}
+  .summary li{font-size:13px; padding:2px 0 2px 16px; position:relative}
+  .summary li::before{content:"—"; position:absolute; left:0; color:var(--accent); font-weight:700}
+
+  /* ---------- KPI strip ---------- */
+  .kpis{display:grid; grid-template-columns:repeat(5,1fr); gap:10px}
+  .tile{border:1px solid var(--hairline); border-radius:8px; padding:8px 12px 7px; background:var(--surface)}
+  .tile .label{font-size:11px; color:var(--ink-2)}
+  .tile .value{font-size:22px; font-weight:600; letter-spacing:-.01em; margin:1px 0}
+  .tile .value small{font-size:12px; font-weight:500; color:var(--ink-2)}
+  .tile .delta{font-size:11px; color:var(--muted)}
+  .tile .delta.up{color:var(--good-ink)} .tile .delta.down{color:var(--critical)}
+
+  /* ---------- two-column body ---------- */
+  .cols{display:grid; grid-template-columns:1.5fr 1fr; gap:24px}
+
+  table{width:100%; border-collapse:collapse}
+  td,th{padding:5px 8px 5px 0; vertical-align:top; text-align:left}
+  tr{border-bottom:1px solid var(--grid)}
+  tr:last-child{border-bottom:none}
+  .theme-name{font-weight:600; white-space:nowrap; padding-right:12px}
+  .owners{color:var(--muted); font-size:11px; white-space:nowrap}
+  td.pillcell{width:1%; white-space:nowrap; padding-right:10px}
+
+  .team td:first-child{font-weight:600; white-space:nowrap; padding-right:14px; width:1%}
+  .team td:last-child{color:var(--ink-2)}
+
+  .rel dt{font-weight:600; font-size:12px; margin-top:6px}
+  .rel dt:first-child{margin-top:0}
+  .rel dd{color:var(--ink-2); margin:1px 0 2px}
+
+  .risks li{list-style:none; padding:4px 0; border-bottom:1px solid var(--grid); display:flex; gap:8px; align-items:baseline}
+  .risks li:last-child{border-bottom:none}
+  .risks .pill{flex-shrink:0}
+
+  .next ul{list-style:none}
+  .next li{padding:2px 0 2px 16px; position:relative; color:var(--ink-2)}
+  .next li::before{content:"→"; position:absolute; left:0; color:var(--ink)}
+
+  footer{border-top:1px solid var(--hairline); margin-top:6px; padding-top:8px;
+    display:flex; justify-content:space-between; color:var(--muted); font-size:11px}
+
+  /* ---------- addendum ---------- */
+  .addendum{page-break-before:always; margin-top:24px}
+  @media screen{ .addendum .page{margin-top:24px} }
+  .addendum h3{font-size:14px; margin-bottom:10px}
+  .addendum h4{font-size:12px; margin:12px 0 4px; color:var(--ink-2)}
+  .prs td{font-size:12px}
+  .prs td:nth-child(2){color:var(--muted); white-space:nowrap; width:1%; padding-left:10px}
+  .prs td:nth-child(3){color:var(--muted); white-space:nowrap; width:1%; padding-left:10px}
+
+  @page{size:A4; margin:12mm}
+  @media print{
+    body{background:#fff; font-size:11.5px; zoom:0.78}
+    .page{max-width:none; margin:0; padding:0; border:none}
+    .tile .value{font-size:21px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 ==================== -->
+<div class="page">
+  <header>
+    <div>
+      <div class="brand">Acme <span>· Engineering Weekly</span></div>
+    </div>
+    <div class="meta">
+      <b>Jul 6 – Jul 12, 2026</b> · 2026-W28<br>
+      Prepared by Jordan Lee · <span class="pill good">On track</span>
+    </div>
+  </header>
+
+  <section class="summary">
+    <h2>Executive summary</h2>
+    <ul>
+      <li>Production release shipped Monday: customer billing history now flows through the whole platform; a startup issue it exposed was hot-fixed the same day.</li>
+      <li>The legacy&nbsp;→&nbsp;v2 data migration reached two more areas — account suspensions and invoice adjustments — keeping us on schedule for full platform cutover.</li>
+      <li>The new mobile app (v2) can now run inside the current app behind a switch we control, the key step toward a gradual, low-risk rollout to users.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>This week in numbers</h2>
+    <div class="kpis">
+      <div class="tile"><div class="label">PRs merged</div><div class="value">24</div><div class="delta up">▲ 6 vs last week</div></div>
+      <div class="tile"><div class="label">PRs open</div><div class="value">7</div><div class="delta">2 in review</div></div>
+      <div class="tile"><div class="label">Production releases</div><div class="value">2</div><div class="delta">incl. 1 hotfix</div></div>
+      <div class="tile"><div class="label">Mobile build</div><div class="value">2.4.1 <small>(312)</small></div><div class="delta">TestFlight + internal</div></div>
+      <div class="tile"><div class="label">Incidents</div><div class="value">1</div><div class="delta up">resolved same day</div></div>
+    </div>
+  </section>
+
+  <div class="cols">
+    <div>
+      <section>
+        <h2>Themes — where the effort is going</h2>
+        <table>
+          <tr>
+            <td class="theme-name">Legacy → v2 platform migration<div class="owners">Priya · Alex</div></td>
+            <td class="pillcell"><span class="pill good">On track</span></td>
+            <td>Suspensions and invoice adjustments now migrate cleanly; billing sub-cycles tracked in the audit trail.</td>
+          </tr>
+          <tr>
+            <td class="theme-name">Mobile app v2 rollout<div class="owners">Jordan · Sofia</div></td>
+            <td class="pillcell"><span class="pill good">On track</span></td>
+            <td>V2 experience embedded in the current app behind a controlled gate; payments module packaged.</td>
+          </tr>
+          <tr>
+            <td class="theme-name">Admin dashboard &amp; reporting<div class="owners">Marcus</div></td>
+            <td class="pillcell"><span class="pill warn">At risk</span></td>
+            <td>Report downloads and timezone handling fixed; a report file-naming issue found late in the week is still open.</td>
+          </tr>
+          <tr>
+            <td class="theme-name">Security &amp; identity<div class="owners">Sofia</div></td>
+            <td class="pillcell"><span class="pill good">On track</span></td>
+            <td>Device blocking and re-binding shipped — a lost or stolen phone can no longer access an account.</td>
+          </tr>
+          <tr>
+            <td class="theme-name">Infrastructure &amp; GitOps<div class="owners">Jordan</div></td>
+            <td class="pillcell"><span class="pill good">On track</span></td>
+            <td>All services now deploy declaratively through ArgoCD; database addressing fix removed a config foot-gun.</td>
+          </tr>
+        </table>
+      </section>
+
+      <section>
+        <h2>Team focus</h2>
+        <table class="team">
+          <tr><td>Jordan</td><td>Mobile v2 embedded rollout; Monday's production release and hotfix; infra.</td></tr>
+          <tr><td>Alex</td><td>Coordinated the cross-department v2 test plan; unblocked the payments-provider contract; ran migration triage.</td></tr>
+          <tr><td>Priya</td><td>Legacy → v2 migration: suspensions and invoice-adjustment data.</td></tr>
+          <tr><td>Marcus</td><td>Admin reporting fixes: downloads, pagination, timezones, notifications.</td></tr>
+          <tr><td>Sofia</td><td>Device security flows (block / rebind, registration); mobile payments module.</td></tr>
+        </table>
+      </section>
+    </div>
+
+    <div>
+      <section class="rel">
+        <h2>Releases &amp; environments</h2>
+        <dl>
+          <dt>Production</dt>
+          <dd>Core API release Mon Jul 7 (billing-history migration + accumulated fixes). Hotfix same day for an OTP validator startup crash.</dd>
+          <dt>Dev / staging</dt>
+          <dd>14 ArgoCD apps synced &amp; healthy; migration tooling updated twice.</dd>
+          <dt>Mobile</dt>
+          <dd>2.4.1 (312) on TestFlight and internal track; v2-embedded beta targeted for next week.</dd>
+        </dl>
+      </section>
+
+      <section class="risks">
+        <h2>Risks &amp; issues</h2>
+        <ul>
+          <li><span class="pill good">Resolved</span><span>Production startup crash after Monday's release (OTP validator) — hot-fixed within 2 hours, no user impact reported.</span></li>
+          <li><span class="pill warn">Monitoring</span><span>Downloaded reports could expose internal IDs in file names — fix in review across two services.</span></li>
+          <li><span class="pill neutral">Watching</span><span>Migration timeline depends on invoice-adjustment data quality in the legacy system; sampling this week looked clean.</span></li>
+        </ul>
+      </section>
+
+      <section class="next">
+        <h2>Next week</h2>
+        <ul>
+          <li>Cut the first v2-embedded mobile beta build to internal testers.</li>
+          <li>Complete invoice-adjustments migration and start reconciliation runs.</li>
+          <li>Close out the report file-naming fix in production.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <span>Sources: GitHub · ArgoCD · Trello · daily-meeting notes · Slack</span>
+    <span>Generated 2026-07-12 · detail in addendum</span>
+  </footer>
+</div>
+
+<!-- ==================== ADDENDUM ==================== -->
+<div class="page addendum">
+  <h3>Addendum A · Delivery detail (merged this week)</h3>
+
+  <h4>api.core — Core platform API</h4>
+  <table class="prs">
+    <tr><td>Prod release: dev → main (billing-history migration + accumulated dev)</td><td>Jordan</td><td>Jul 7</td></tr>
+    <tr><td>hotfix: fix OTP duplicate-validator startup crash</td><td>Jordan</td><td>Jul 7</td></tr>
+    <tr><td>feat(accounts): migrated invoice-adjustment projection gRPC</td><td>Priya</td><td>Jul 8</td></tr>
+    <tr><td>feat: migrated suspension projection — generate + reset (gRPC)</td><td>Priya</td><td>Jul 7</td></tr>
+    <tr><td>Customer registration device flow</td><td>Sofia</td><td>Jul 7</td></tr>
+    <tr><td>fix: convert report dates to the company's timezone</td><td>Marcus</td><td>Jul 6</td></tr>
+  </table>
+
+  <h4>api.migration — Legacy → v2 migration tooling</h4>
+  <table class="prs">
+    <tr><td>feat: migrate legacy adjustments → invoice adjustments (v2)</td><td>Priya</td><td>Jul 8</td></tr>
+    <tr><td>feat: migrate suspensions + generate/reset api.core projections</td><td>Priya</td><td>Jul 6</td></tr>
+  </table>
+
+  <h4>app.mobile — Mobile app</h4>
+  <table class="prs">
+    <tr><td>[chore] add device block and rebind flow</td><td>Sofia</td><td>Jul 7</td></tr>
+    <tr><td>Package payments experience</td><td>Sofia</td><td>Jul 6</td></tr>
+  </table>
+
+  <h4>web.admin — Admin portal</h4>
+  <table class="prs">
+    <tr><td>Fix report downloads, pagination limit and page titles</td><td>Marcus</td><td>Jul 6</td></tr>
+    <tr><td>fix(notifications): show human-readable report type</td><td>Marcus</td><td>Jul 3</td></tr>
+  </table>
+
+  <h4>Open &amp; in review</h4>
+  <table class="prs">
+    <tr><td>Embed v2 experience into v1 app behind the migration gate <em>(app.mobile)</em></td><td>Jordan</td><td>open</td></tr>
+    <tr><td>fix: decouple internal report id from user-visible file name <em>(api.core)</em></td><td>Marcus</td><td>in review</td></tr>
+    <tr><td>fix(accounts): update document type in customer records <em>(api.core)</em></td><td>Priya</td><td>open</td></tr>
+  </table>
+
+  <h3 style="margin-top:18px">Addendum A2 · Issues</h3>
+  <h4>Closed this week</h4>
+  <table class="prs">
+    <tr><td>Bug: 409 "no active fee range found" on advance creation <em>(api.core)</em></td><td>Priya</td><td>Jul 10</td></tr>
+  </table>
+  <h4>Open (bugs)</h4>
+  <table class="prs">
+    <tr><td>Navigation blocked after biometric login on identity screen <em>(app.mobile)</em></td><td>Sofia</td><td>bug</td></tr>
+    <tr><td>Admin user list missing some admin accounts in dev <em>(web.admin)</em></td><td>Marcus</td><td>bug</td></tr>
+  </table>
+</div>
+
+</body>
+</html>
